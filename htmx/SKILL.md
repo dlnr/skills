@@ -1,6 +1,6 @@
 ---
-name: htmx-development
-description: Build, refactor, and debug hypermedia-driven web applications using htmx. Trigger whenever htmx attributes (hx-*), response headers (HX-*), out-of-band swaps, server-rendered HTML fragments, or hypermedia API patterns are added, modified, or reviewed in a codebase.
+name: htmx
+description: Build, refactor, and debug hypermedia-driven web applications using htmx 2.x. Trigger whenever working on htmx 2.x attributes (hx-*), response headers (HX-*), out-of-band swaps, server-rendered HTML fragments, or hypermedia API patterns. For htmx 4.x projects, use the htmx-v4 skill instead.
 ---
 # htmx Development Skill
 
@@ -12,7 +12,7 @@ Write idiomatic, accessible, and maintainable hypermedia-driven code using htmx.
 - Writing backend endpoints that serve HTML fragments or respond to htmx requests.
 - Coordinating multi-part UI updates using Out-of-Band (`hx-swap-oob`) swaps or `HX-Trigger` headers.
 - Configuring progressive enhancement (`hx-boost`), client-side validation, request synchronization (`hx-sync`), or history support.
-- Migrating or reviewing htmx 2.x and htmx 4.x implementations.
+- Maintaining, refactoring, or auditing htmx 2.x implementations (for htmx 4.x projects, use the `htmx-v4` skill instead).
 
 ---
 
@@ -111,7 +111,7 @@ Controls how the returned HTML replaces the target content. Defaults to `innerHT
   - `hx-sync="this:replace"`: Cancel any previous in-flight request from this element and replace it with the new one.
   - `hx-sync="this:drop"`: Ignore new triggers while a request is currently in-flight.
 
-### 6. UX, Loading States & disabling Elements
+### 6. UX, Loading States & Disabling Elements
 
 - **`hx-indicator`**: Point to a spinner or container via CSS selector (`#spinner`). htmx adds the `htmx-request` class to the indicator while the request is in flight. Elements with class `.htmx-indicator` automatically transition from `opacity: 0` to `opacity: 1`.
 - **`hx-disabled-elt`**: Automatically set the `disabled` attribute on target elements during an active request to prevent double-submissions (e.g., `hx-disabled-elt="this"` on a button, or `hx-disabled-elt="find button"` on a form).
@@ -172,9 +172,11 @@ Always inspect request headers on the backend to differentiate partial updates f
          hx-sync="this:replace">
   <span id="search-spinner" class="htmx-indicator" aria-hidden="true">Loading...</span>
 </div>
-<tbody id="user-results">
-  <!-- Server renders <tr> rows here -->
-</tbody>
+<table>
+  <tbody id="user-results">
+    <!-- Server renders <tr> rows here -->
+  </tbody>
+</table>
 ```
 
 ### Pattern 2: Form Submission with Validation & Error Retargeting

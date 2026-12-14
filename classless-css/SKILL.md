@@ -144,7 +144,8 @@ button,
     --_text: var(--text-main);
   }
 
-  &:disabled {
+  &:disabled,
+  &[aria-disabled="true"] {
     opacity: 0.5;
     cursor: not-allowed;
   }
